@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "飞书文件批量下载",
+  "version": "1.0.2",
+  "description": "批量下载飞书知识库中的 PDF / Word / Excel 附件",
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage",
+    "webNavigation",
+    "webRequest",
+    "sidePanel"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*.feishu.cn/*", "*://*.larksuite.com/*"],
+      "js": ["content_matcher.js", "outline_model.js", "locator_flow.js", "markdown_export_model.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+
+  "action": {
+    "default_title": "飞书文件批量下载",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

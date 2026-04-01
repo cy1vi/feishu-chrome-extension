@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞书文件批量下载</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+  <header>
+    <span class="logo">⬇</span>
+    <span class="title">飞书文件批量下载</span>
+    <button id="btn-scan" class="btn-icon" title="重新扫描页面">↻</button>
+  </header>
+
+  <div id="status-bar" class="status-bar hidden"></div>
+
+  <div id="mode-bar" class="mode-bar">
+    <button id="btn-mode-files" class="mode-tab active" type="button">附件下载</button>
+    <button id="btn-mode-markdown" class="mode-tab" type="button">Markdown ZIP</button>
+  </div>
+
+  <div id="search-bar" class="dir-bar hidden">
+    <span class="dir-label">🔎</span>
+    <span class="dir-prefix">搜索</span>
+    <input id="input-search" class="dir-input" type="text"
+           placeholder="搜索文件名或标题路径" />
+  </div>
+
+  <div id="filter-bar" class="filter-bar hidden">
+    <label class="filter-item">
+      <input type="checkbox" class="filter-type" value="pdf" checked /> PDF
+    </label>
+    <label class="filter-item">
+      <input type="checkbox" class="filter-type" value="doc" checked /> Word
+    </label>
+    <label class="filter-item">
+      <input type="checkbox" class="filter-type" value="xls" checked /> Excel
+    </label>
+    <span class="spacer"></span>
+    <button id="btn-select-all" class="btn-text">全选</button>
+    <button id="btn-deselect-all" class="btn-text">取消</button>
+    <button id="btn-view-results" class="btn-text">结果</button>
+  </div>
+
+  <div id="file-list" class="file-list">
+    <div id="placeholder" class="placeholder">
+      <div class="placeholder-icon">📂</div>
+      <div>正在扫描页面…</div>
+    </div>
+  </div>
+
+  <div id="results-view" class="file-list hidden">
+    <div class="placeholder hidden" id="results-empty">
+      <div class="placeholder-icon">🧾</div>
+      <div>暂无结果</div>
+    </div>
+    <div id="results-list"></div>
+  </div>
+
+  <footer>
+    <span id="selected-count" class="count-label">已选 0 个</span>
+    <div class="btn-group">
+      <button id="btn-back-list" class="btn-secondary hidden">返回列表</button>
+      <button id="btn-retry-failed" class="btn-secondary hidden">重试失败</button>
+      <button id="btn-cancel" class="btn-secondary hidden">取消</button>
+      <button id="btn-download" class="btn-primary" disabled>下载选中</button>
+    </div>
+  </footer>
+
+  <div id="progress-overlay" class="progress-overlay hidden">
+    <div class="progress-card">
+      <div class="progress-title">正在下载</div>
+      <div id="progress-current" class="progress-current">—</div>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar" class="progress-bar" style="width:0%"></div>
+      </div>
+      <div id="progress-stats" class="progress-stats">0 / 0</div>
+      <button id="btn-stop" class="btn-secondary" style="margin-top:12px">停止</button>
+    </div>
+  </div>
+
+  <script src="popup_selection.js"></script>
+  <script src="outline_model.js"></script>
+  <script src="panel_mode_state.js"></script>
+  <script src="panel_result_state.js"></script>
+  <script src="panel_controller.js"></script>
+</body>
+</html>
