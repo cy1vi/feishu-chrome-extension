@@ -1,0 +1,302 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  width: 360px;
+  min-height: 200px;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #1f2329;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #1a6ef5;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.logo { font-size: 16px; }
+
+.title { flex: 1; font-size: 14px; font-weight: 600; letter-spacing: 0.3px; }
+
+.btn-icon {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.btn-icon:hover { background: rgba(255,255,255,0.35); }
+
+/* ── Status bar ──────────────────────────────────────────── */
+.status-bar {
+  padding: 7px 14px;
+  font-size: 12px;
+  background: #f0f7ff;
+  color: #1a6ef5;
+  border-bottom: 1px solid #d6e8ff;
+  flex-shrink: 0;
+}
+.status-bar.error { background: #fff0f0; color: #e03131; border-color: #ffc9c9; }
+.status-bar.success { background: #f0fff4; color: #2f9e44; border-color: #b2f2bb; }
+
+/* ── Dir bar ─────────────────────────────────────────────── */
+.dir-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+  flex-shrink: 0;
+}
+
+.dir-label  { font-size: 13px; }
+.dir-prefix { font-size: 12px; color: #8c8c8c; white-space: nowrap; }
+
+.dir-input {
+  flex: 1;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: #1f2329;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.dir-input:focus { border-color: #1a6ef5; }
+
+/* ── Filter bar ──────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #595959;
+  user-select: none;
+}
+.filter-item:hover { background: #f5f5f5; }
+.filter-item input { cursor: pointer; accent-color: #1a6ef5; }
+
+.spacer { flex: 1; }
+
+.btn-text {
+  background: none;
+  border: none;
+  color: #1a6ef5;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.btn-text:hover { background: #f0f7ff; }
+
+/* ── File list ───────────────────────────────────────────── */
+.file-list {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 80px;
+  max-height: 320px;
+}
+
+.file-list::-webkit-scrollbar { width: 4px; }
+.file-list::-webkit-scrollbar-thumb { background: #ddd; border-radius: 4px; }
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 32px 0;
+  color: #999;
+}
+.placeholder-icon { font-size: 28px; }
+
+.file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-bottom: 1px solid #f7f7f7;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.file-item:hover { background: #fafafa; }
+.file-item.selected { background: #f0f7ff; }
+.file-item.done { opacity: 0.5; }
+.file-item.error { background: #fff8f8; }
+
+.file-item input[type="checkbox"] {
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #1a6ef5;
+}
+
+.file-ext-badge {
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  color: #fff;
+}
+.ext-pdf  { background: #e03131; }
+.ext-doc  { background: #1a6ef5; }
+.ext-docx { background: #1a6ef5; }
+.ext-xls  { background: #2f9e44; }
+.ext-xlsx { background: #2f9e44; }
+.ext-other{ background: #868e96; }
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.file-status {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid #f0f0f0;
+  gap: 10px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.count-label { flex: 1; font-size: 12px; color: #8c8c8c; }
+
+.btn-group { display: flex; gap: 8px; }
+
+.btn-primary {
+  background: #1a6ef5;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.btn-primary:hover:not(:disabled) { background: #1259d4; }
+.btn-primary:disabled {
+  background: #c5d8fd;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: #f5f5f5;
+  color: #595959;
+  border: 1px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-secondary:hover { background: #ebebeb; }
+
+/* ── Progress Overlay ────────────────────────────────────── */
+.progress-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(2px);
+}
+
+.progress-card {
+  width: 280px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  padding: 24px;
+  text-align: center;
+}
+
+.progress-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #1f2329;
+}
+
+.progress-current {
+  font-size: 12px;
+  color: #595959;
+  margin-bottom: 12px;
+  min-height: 18px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progress-bar-wrap {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #1a6ef5;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.progress-stats {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+/* ── Utils ───────────────────────────────────────────────── */
+.hidden { display: none !important; }
