@@ -117,6 +117,16 @@ body {
   color: #8c8c8c;
 }
 
+.group-checkbox {
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #1a6ef5;
+}
+
+.outline-group-header {
+  padding-right: 14px;
+}
+
 .outline-group-children {
   display: block;
 }

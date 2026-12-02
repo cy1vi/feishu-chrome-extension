@@ -146,6 +146,14 @@
     return ids;
   }
 
+  function collectFileKeys(node) {
+    if (!node) return [];
+    if (node.type === 'file') return [node.id];
+    const keys = [];
+    for (const child of node.children || []) keys.push(...collectFileKeys(child));
+    return keys;
+  }
+
   const api = {
     cleanText,
     sanitizeHeadingText,
@@ -154,6 +162,7 @@
     buildHeadingTree,
     filterFilesByQuery,
     collectGroupIds,
+    collectFileKeys,
   };
 
   root.FeishuOutlineModel = api;

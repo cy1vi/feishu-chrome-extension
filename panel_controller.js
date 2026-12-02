@@ -133,17 +133,26 @@ function renderMarkdownExportCard() {
     </div>`;
 }
 
+function getGroupCheckState(node) {
+  const keys = outlineModel?.collectFileKeys ? outlineModel.collectFileKeys(node) : [];
+  const selectedCount = keys.filter(key => selected.has(key)).length;
+  if (!keys.length || selectedCount === 0) return 'none';
+  return selectedCount === keys.length ? 'all' : 'some';
+}
+
 function renderTreeNodes(nodes) {
   const forceExpand = Boolean(getSearchQuery().trim());
   return (nodes || []).map(node => {
     if (node.type === 'group') {
       const collapsed = !forceExpand && collapsedGroups.has(node.id);
+      const checkState = getGroupCheckState(node);
       return `
         <div class="outline-group" data-group-id="${encodeURIComponent(node.id)}">
           <div class="outline-group-header depth-${node.depth}" data-group-id="${encodeURIComponent(node.id)}">
             <button class="outline-toggle" type="button" data-group-id="${encodeURIComponent(node.id)}">${collapsed ? '▸' : '▾'}</button>
             <span class="outline-group-title" title="${escapeHtml(node.label)}">${escapeHtml(node.label)}</span>
             <span class="outline-group-count">${node.fileCount}</span>
+            <input type="checkbox" class="group-checkbox" data-group-id="${encodeURIComponent(node.id)}" data-state="${checkState}" ${checkState === 'all' ? 'checked' : ''} title="选择该标题下全部文件" />
           </div>
           <div class="outline-group-children ${collapsed ? 'hidden' : ''}">
             ${renderTreeNodes(node.children)}
@@ -157,17 +166,40 @@ function renderTreeNodes(nodes) {
     const title = [...(file.headingPath || []), file.name].join(' / ');
     return `
       <div class="file-item depth-${node.depth} ${selected.has(key) ? 'selected' : ''}" data-file-key="${encodeURIComponent(key)}">
-        <input type="checkbox" ${checked} data-file-key="${encodeURIComponent(key)}" />
         <span class="file-ext-badge ${extBadgeClass(file.ext)}">${escapeHtml(file.ext)}</span>
         <span class="file-name" title="${escapeHtml(title)}">${escapeHtml(file.name)}</span>
         <span class="file-status" id="${statusDomId(file)}"></span>
+        <input type="checkbox" ${checked} data-file-key="${encodeURIComponent(key)}" />
       </div>`;
   }).join('');
 }
 
-function bindFileListEvents() {
+function findGroupNode(nodes, groupId) {
+  for (const node of nodes || []) {
+    if (node.type !== 'group') continue;
+    if (node.id === groupId) return node;
+    const found = findGroupNode(node.children, groupId);
+    if (found) return found;
+  }
+  return null;
+}
+
+function bindFileListEvents(tree) {
+  elFileList.querySelectorAll('.group-checkbox').forEach(cb => {
+    cb.indeterminate = cb.dataset.state === 'some';
+    cb.addEventListener('click', event => event.stopPropagation());
+    cb.addEventListener('change', () => {
+      const node = findGroupNode(tree, decodeURIComponent(cb.dataset.groupId));
+      const keys = outlineModel?.collectFileKeys ? outlineModel.collectFileKeys(node) : [];
+      const selectAll = getGroupCheckState(node) !== 'all';
+      keys.forEach(key => (selectAll ? selected.add(key) : selected.delete(key)));
+      renderFileList();
+    });
+  });
+
   elFileList.querySelectorAll('.outline-group-header, .outline-toggle').forEach(trigger => {
     trigger.addEventListener('click', event => {
+      if (event.target.classList?.contains('group-checkbox')) return;
       event.preventDefault();
       event.stopPropagation();
       const groupId = decodeURIComponent(trigger.dataset.groupId);
@@ -185,7 +217,7 @@ function bindFileListEvents() {
     });
   });
 
-  elFileList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+  elFileList.querySelectorAll('.file-item input[type="checkbox"]').forEach(cb => {
     cb.addEventListener('change', () => {
       const key = decodeURIComponent(cb.dataset.fileKey);
       if (cb.checked) selected.add(key);
@@ -226,7 +258,7 @@ function renderFileList() {
     collapseInitialized = true;
   }
   elFileList.innerHTML = renderTreeNodes(tree);
-  bindFileListEvents();
+  bindFileListEvents(tree);
   updateFooter();
 }
 
